@@ -33,7 +33,7 @@
     "@pattern-lab/uikit-workshop": "^6.1.0",
     "npm-run-all2": "^9.1.0",
     "sass": "^1.109.0",
-    "solus-tachyons-sass": "github:solus-css/solus-tachyons-sass#26f27a82142679d041dd82ec5748d2121faea40e"
+    "solus-tachyons-sass": "github:solus-css/solus-tachyons-sass#a97b21968f33077bd4293ccf1e5b0a2b0a2faefc"
   },
   "devDependencies": {
     "backstopjs": "^6.3.25",
