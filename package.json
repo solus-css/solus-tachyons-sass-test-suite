@@ -23,7 +23,7 @@
     "url": "https://github.com/solus-css/solus-tachyons-sass-test-suite.git"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "dependencies": {
     "@pattern-lab/cli": "^6.1.0",

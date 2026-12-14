@@ -8,6 +8,8 @@ This suite is largely a subset of the Tachyons documentation. Eventually, as Sol
 
 ## Getting Started
 
+The suite needs Node.js 22.22.2 or later in the 22 line, 24.15.0 or later in the 24 line, or 26 and above. `.npmrc` sets `engine-strict`, so `npm install` stops with `EBADENGINE` on older versions.
+
 To build the suite:
 
 ```bash
@@ -53,3 +55,5 @@ New patterns can be added to BackstopJS by adding relative paths to the newly ge
 ## Adding new breakpoints
 
 Breakpoints for BackstopJS visual regression tests can be added in `tests/basicConfig.js`. Note that if you want these added to the PatternLab UI, you must add them to the `ishViewportRange` array in `./patternlab-config.json`.
+
+The committed reference images were captured at 500×240 (`small`), 800×500 (`medium`) and 1280×800 (`large`), and `tests/basicConfig.js` matches them. If you change a viewport, regenerate the references against Tachyons v4.12.0 (see [Changing Tachyons versions](#changing-tachyons-versions)) and approve them with `npm run tests:approve`, otherwise every comparison at that size will fail or prove nothing.
