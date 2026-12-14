@@ -27,9 +27,9 @@ basicConfig.relativeUrls.map((relativeUrl) => {
 })
 
 // Add viewports from basicConfig
-basicConfig.viewports.map((vp) => pushViewport(vp.key, vp.height, vp.width))
+basicConfig.viewports.forEach((vp) => pushViewport(vp.key, vp.width, vp.height))
 
-function pushViewport(viewport, width, height) {
+function pushViewport (viewport, width, height) {
   viewports.push({
     name: viewport,
     width,

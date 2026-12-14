@@ -17,17 +17,17 @@ npm install
 npm run setup
 ```
 
-Avaliable commands
+Available commands
 
 ```bash
 npm run setup               # runs tachyons:build, patternlab:setup, patternlab:build
 npm run tests               # runs the backstopjs test suite
 npm run tests:approve       # approve the backstopjs test results from the last run
-npm run tests:clean         # remove all backstopjs test results from test/backstop_data/bitmaps_test/*
+npm run tests:clean         # remove all backstopjs test results from tests/backstop_data/bitmaps_test/*
 npm run tests:report        # open the backstopjs test report
-npm run tachyons:build      # build tachyons scss parials
+npm run tachyons:build      # build tachyons scss partials
 npm run patternlab:build    # build patternlab patterns library in ./public
-npm run paternlab:start     # start the patternlab server
+npm run patternlab:start    # start the patternlab server
 npm run patternlab:setup    # setup patternlab
 npm run patternlab:help     # patternlab help
 npm run patternlab:version  # patternlab version
@@ -35,21 +35,21 @@ npm run patternlab:version  # patternlab version
 
 ### Base Settings
 
-PatternLab: `./paternlab-config.json`
+PatternLab: `./patternlab-config.json`
 BackstopJS: `./tests/basicConfig.js`,`./tests/mainConfig.js`
 
 ### Changing Tachyons versions
 
-The template `source/_meta/_head.hbs` contains hard links to Tachyons v4.12.0. via unpkg.com, as well as the local build of Solus-Tachyons in `./source/css/vendor/solus-tachyons.css`. Simply comment out the one that you wish to run the project agains.
+The template `source/_meta/_head.hbs` contains hard links to Tachyons v4.12.0 via unpkg.com, as well as the local build of Solus-Tachyons in `./source/css/vendor/solus-tachyons.css`. Simply comment out the one that you wish to run the project against.
 
-The script `npm run tachyons:build` builds the latest main branch of solus-tachyons-sass, installed as a dependancy, and built automatically via `npm run setup`.
+The script `npm run tachyons:build` builds the configured version of solus-tachyons-sass, installed as a dependency, and built automatically via `npm run setup`.
 
 ### Adding new patterns and tests
 
 New patterns can be created by adding new handlebars `.hbs` template files, with markdown sidecar files for metadata, in `source/_patterns/*`. See [PatternLab documentation](https://patternlab.io/docs/adding-new-patterns/) for details. Once a new pattern is added, run `npm run patternlab:build` to generate the static HTML output in `public/patterns/*`.
 
-New patterns can be added to BackstopJS by adding relative paths to the newly generated html files in `test/baseConfig.js`. Collections of relative paths can be found in `./tests/paths/*`. See [BackstopJS documentation](https://github.com/garris/BackstopJS/blob/master/docs/adding-tests.md) for details.
+New patterns can be added to BackstopJS by adding relative paths to the newly generated html files in `tests/basicConfig.js`. Collections of relative paths can be found in `./tests/paths/*`. See [BackstopJS documentation](https://github.com/garris/BackstopJS/blob/master/docs/adding-tests.md) for details.
 
 ## Adding new breakpoints
 
-Breakpoints for BackstopJs visual regression tests can be added in `tests/basicConfig.js`. Note that if you want these added to the PatternLab UI, you must add them to the `ishViewportRange` array in `./patternlab-config.json`.
+Breakpoints for BackstopJS visual regression tests can be added in `tests/basicConfig.js`. Note that if you want these added to the PatternLab UI, you must add them to the `ishViewportRange` array in `./patternlab-config.json`.

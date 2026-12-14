@@ -1,49 +1,42 @@
 {
   "author": "bnjmnrsh",
-  "name": "solas-tachyons-sass-lib-test",
+  "name": "solus-tachyons-sass-test-suite",
   "version": "0.0.2",
-  "description": "Test suite for solas-tachyons-sass",
+  "description": "Test suite for solus-tachyons-sass",
   "license": "ISC",
   "scripts": {
     "setup": "run-s tachyons:build patternlab:setup patternlab:build",
     "tests": "backstop test --config=tests/mainConfig.js",
     "tests:approve": "backstop approve --config=tests/mainConfig.js",
-    "test:clean": "rm -rf test/backstop_data/bitmaps_test",
-    "tests:report": "backstop openReport",
-    "tachyons:build": "sass ./node_modules/solas-tachyons-sass/tachyons.scss ./source/css/vendor/solas-tachyons.css",
+    "tests:clean": "rm -rf tests/backstop_data/bitmaps_test",
+    "tests:report": "backstop openReport --config=tests/mainConfig.js",
+    "tachyons:build": "sass ./node_modules/solus-tachyons-sass/tachyons.scss ./source/css/vendor/solus-tachyons.css",
     "patternlab:build": "patternlab build --config ./patternlab-config.json",
     "patternlab:start": "patternlab serve --config ./patternlab-config.json",
     "patternlab:setup": "patternlab install --config ./patternlab-config.json",
     "patternlab:help": "patternlab --help",
-    "patternlab:version": "patternlab --version"
+    "patternlab:version": "patternlab --version",
+    "lint:js": "eslint ."
   },
   "repository": {
     "type": "git",
-    "url": "tachyons-sass-haru-test-suite"
+    "url": "https://github.com/solus-css/solus-tachyons-sass-test-suite.git"
   },
   "engines": {
-    "node": ">=20.x.x"
+    "node": ">=20.0.0"
   },
   "dependencies": {
     "@pattern-lab/cli": "^6.1.0",
     "@pattern-lab/core": "^6.1.0",
     "@pattern-lab/uikit-workshop": "^6.1.0",
-    "npm-run-all": "^4.1.5",
-    "sass": "^1.77.4",
-    "solas-tachyons-sass": "github:tachyons/solas-tachyons-sass#v0.0.2"
+    "npm-run-all2": "^9.1.0",
+    "sass": "^1.109.0",
+    "solus-tachyons-sass": "github:solus-css/solus-tachyons-sass#v0.0.2"
   },
   "devDependencies": {
-    "backstopjs": "^6.3.23",
-    "eslint": "^8",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-config-prettier-standard": "^4.0.1",
-    "eslint-config-standard": "^17.1.0",
-    "eslint-plugin-import": "^2.29.1",
-    "eslint-plugin-jest": "^28.6.0",
-    "eslint-plugin-json-format": "^2.0.1",
-    "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-prettier": "^5.1.3",
-    "eslint-plugin-promise": "^6.2.0",
-    "prettier": "^3.3.1"
+    "backstopjs": "^6.3.25",
+    "eslint": "^10.17.0",
+    "neostandard": "^0.14.2",
+    "prettier": "^3.10.3"
   }
 }

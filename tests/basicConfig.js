@@ -1,6 +1,6 @@
 const basicConfig = {
   //   baseUrl: 'http://127.0.0.1:3000/', // Is PatternLab Server, or could be our own site.
-  baseUrl: './public/', // Paths are relative to curent working directory.
+  baseUrl: './public/', // Paths are relative to current working directory.
   projectId: 'tachyons-sass-haru', // Replace the value "sample project" by the id of your project. It can be any string (e.g., "my-website").
   viewports: [
     { key: 'small', width: 240, height: 500 },
