@@ -1,24 +1,24 @@
 <main class="bg-white black-70">
-  <div class="ph3 ph5-ns pt4 pb5">
-    <h3 class="f3 bb">Display</h3>
-    <h4 class="f4">Display Block</h4>
-    <code class="f6 db">.db { display: block; }</code>
-    <code class="f6">
+  <div class="ph-3 ph-5-ns pt-4 pb-5">
+    <h3 class="f-3 bb">Display</h3>
+    <h4 class="f-4">Display Block</h4>
+    <code class="f-6 db">.db { display: block; }</code>
+    <code class="f-6">
       &lt;span class="db"&gt;&lt;/span&gt;
     </code>
     <p class="measure lh-copy">Block will inherently set width to 100% of its
       parent element. It will also cause a line break, even if the declared
       width doesn’t take up the full width of the parent.</p>
-    <div class="db bg-black-10 mb2">
+    <div class="db bg-black-10 mb-2">
       block
     </div>
-    <div class="db bg-black-10 mb2 mw4">
+    <div class="db bg-black-10 mb-2 mw-4">
       block
     </div>
 
-    <h4 class="f4">Display Inline-Block</h4>
-    <code class="f6 db">.dib { display: inline-block; }</code>
-    <code class="f6">
+    <h4 class="f-4">Display Inline-Block</h4>
+    <code class="f-6 db">.dib { display: inline-block; }</code>
+    <code class="f-6">
       &lt;span class="dib"&gt;&lt;/span&gt;
     </code>
     <p class="measure lh-copy">
@@ -28,47 +28,47 @@
       you set width: 25% to four elements they will not just render as a 4
       column layout by default.
     </p>
-    <div class="dib bg-black-10 mb2">
+    <div class="dib bg-black-10 mb-2">
       display: inline-block
     </div>
-    <div class="dib bg-black-10 mb2">
+    <div class="dib bg-black-10 mb-2">
       display: inline-block
     </div>
-    <div class="dib bg-black-10 mb2">
+    <div class="dib bg-black-10 mb-2">
       display: inline-block
     </div>
-    <div class="dib bg-black-10 mb2">
+    <div class="dib bg-black-10 mb-2">
       display: inline-block
     </div>
 
-    <h4 class="f4">Display Inline</h4>
-    <code class="f6 db">.di { display: inline; }</code>
-    <code class="f6">
+    <h4 class="f-4">Display Inline</h4>
+    <code class="f-6 db">.di { display: inline; }</code>
+    <code class="f-6">
       &lt;div class="di"&gt;&lt;/div&gt;
     </code>
     <p class="measure lh-copy">
       Set content inline. Inline doesn’t respect height or width values. It does
       not render white space between elements.
     </p>
-    <div class="di bg-black-10 mb2">
+    <div class="di bg-black-10 mb-2">
       display: inline
     </div>
-    <div class="di bg-black-10 mb2">
+    <div class="di bg-black-10 mb-2">
       display: inline
     </div>
-    <div class="di bg-black-10 mb2">
+    <div class="di bg-black-10 mb-2">
       display: inline
     </div>
-    <div class="di bg-black-10 mb2">
+    <div class="di bg-black-10 mb-2">
       display: inline
     </div>
 
-    <h4 class="f4">Display Table</h4>
-    <code class="f6 db">.dt { display: table; }
+    <h4 class="f-4">Display Table</h4>
+    <code class="f-6 db">.dt { display: table; }
       <br />
       .dtc { display: table-cell; }
     </code>
-    <code class="f6">
+    <code class="f-6">
       &lt;div class="dt"&gt;<br />
       &nbsp;&nbsp; &lt;div class="dtc"&gt;&lt;/div&gt;<br />
       &nbsp;&nbsp; &lt;div class="dtc"&gt;&lt;/div&gt;<br />
@@ -80,32 +80,32 @@
       content or for auto-calculating a variable number of table cells. To
       auto-calculate even widths for all cells, you must extend display table
       with
-      <code>.dt--fixed</code>
+      <code>.dt-fixed</code>
       to set table-layout: fixed.
     </p>
-    <div class="dt bg-black-10 mb2 w-100">
-      <div class="dtc v-mid pa1 bg-black-10">display</div>
-      <div class="dtc v-mid pa1 bg-black-20">table</div>
-      <div class="dtc v-mid pa1 bg-black-10">will automatically</div>
-      <div class="dtc v-mid pa1 bg-black-20">compute cell width</div>
+    <div class="dt bg-black-10 mb-2 w-100p">
+      <div class="dtc v-mid pa-1 bg-black-10">display</div>
+      <div class="dtc v-mid pa-1 bg-black-20">table</div>
+      <div class="dtc v-mid pa-1 bg-black-10">will automatically</div>
+      <div class="dtc v-mid pa-1 bg-black-20">compute cell width</div>
     </div>
-    <h4 class="f4">Display Table</h4>
-    <code class="f6">
-      &lt;div class="dt dt--fixed w-100"&gt;<br />
+    <h4 class="f-4">Display Table</h4>
+    <code class="f-6">
+      &lt;div class="dt dt-fixed w-100p"&gt;<br />
       &nbsp;&nbsp; &lt;div class="dtc"&gt;&lt;/div&gt;<br />
       &nbsp;&nbsp; &lt;div class="dtc"&gt;&lt;/div&gt;<br />
       &lt;/div&gt;
     </code>
-    <div class="dt dt--fixed bg-black-10 mb2 w-100">
-      <div class="dtc v-mid pa1 bg-black-10">display table</div>
-      <div class="dtc v-mid pa1 bg-black-20">with table-layout: fixed</div>
-      <div class="dtc v-mid pa1 bg-black-10">will automatically</div>
-      <div class="dtc v-mid pa1 bg-black-20">make every cell the same width
+    <div class="dt dt-fixed bg-black-10 mb-2 w-100p">
+      <div class="dtc v-mid pa-1 bg-black-10">display table</div>
+      <div class="dtc v-mid pa-1 bg-black-20">with table-layout: fixed</div>
+      <div class="dtc v-mid pa-1 bg-black-10">will automatically</div>
+      <div class="dtc v-mid pa-1 bg-black-20">make every cell the same width
         regardless of the content</div>
     </div>
-    <h4 class="f4">Display None</h4>
-    <code class="f6 db">.dn { display: none; }</code>
-    <code class="f6">
+    <h4 class="f-4">Display None</h4>
+    <code class="f-6 db">.dn { display: none; }</code>
+    <code class="f-6">
       &lt;div class="dn"&gt;&lt;/div&gt;
     </code>
     <p class="measure lh-copy">

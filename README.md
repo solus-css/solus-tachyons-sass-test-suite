@@ -22,13 +22,14 @@ npm run setup
 Available commands
 
 ```bash
-npm run setup               # runs tachyons:build, patternlab:setup, patternlab:build
+npm run setup               # runs tachyons:build, tachyons:reference, patternlab:setup, patternlab:build
 npm run tests               # runs the backstopjs test suite
 npm run tests:reference     # replace the reference images with the current build, see below
 npm run tests:approve       # approve the backstopjs test results from the last run
 npm run tests:clean         # remove all backstopjs test results from tests/backstop_data/bitmaps_test/*
 npm run tests:report        # open the backstopjs test report
 npm run tachyons:build      # build tachyons scss partials
+npm run tachyons:reference  # build Tachyons v4.12.0 with the Solus class names
 npm run patternlab:build    # build patternlab patterns library in ./public
 npm run patternlab:start    # start the patternlab server
 npm run patternlab:setup    # setup patternlab
@@ -43,7 +44,9 @@ BackstopJS: `./tests/basicConfig.js`,`./tests/mainConfig.js`
 
 ### Changing Tachyons versions
 
-The template `source/_meta/_head.hbs` contains hard links to Tachyons v4.12.0 via unpkg.com, as well as the local build of Solus-Tachyons in `./source/css/vendor/solus-tachyons.css`. Simply comment out the one that you wish to run the project against.
+The template `source/_meta/_head.hbs` links to two builds in `./source/css/vendor/`: `solus-tachyons.css`, and `tachyons-renamed.css`, which is Tachyons v4.12.0. Simply comment out the one that you wish to run the project against.
+
+Solus-Tachyons v0.2.0 renamed many classes, such as `.pa3` to `.pa-3`, and the templates use the new names. `scripts/build-tachyons-css.js` gives Tachyons' own CSS the same class names, without changing any styles, so both builds work with the same templates.
 
 The script `npm run tachyons:build` builds the configured version of solus-tachyons-sass, installed as a dependency, and built automatically via `npm run setup`.
 
@@ -67,7 +70,7 @@ The committed reference images were captured from Tachyons v4.12.0 with one view
 
 If you change a viewport or add a pattern, regenerate the references:
 
-1. In `source/_meta/_head.hbs`, switch to the Tachyons v4.12.0 link (see [Changing Tachyons versions](#changing-tachyons-versions)).
+1. In `source/_meta/_head.hbs`, switch to the `tachyons-renamed.css` link (see [Changing Tachyons versions](#changing-tachyons-versions)).
 2. Run `npm run patternlab:build`, then `npm run tests:reference`. This replaces every reference image.
 3. Switch `_head.hbs` back to Solus-Tachyons, run `npm run patternlab:build`, then `npm run tests`.
 

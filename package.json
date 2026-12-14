@@ -5,13 +5,14 @@
   "description": "Test suite for solus-tachyons-sass",
   "license": "ISC",
   "scripts": {
-    "setup": "run-s tachyons:build patternlab:setup patternlab:build",
+    "setup": "run-s tachyons:build tachyons:reference patternlab:setup patternlab:build",
     "tests": "backstop test --config=tests/mainConfig.js",
     "tests:reference": "backstop reference --config=tests/mainConfig.js",
     "tests:approve": "backstop approve --config=tests/mainConfig.js",
     "tests:clean": "rm -rf tests/backstop_data/bitmaps_test",
     "tests:report": "backstop openReport --config=tests/mainConfig.js",
     "tachyons:build": "sass ./node_modules/solus-tachyons-sass/tachyons.scss ./source/css/vendor/solus-tachyons.css",
+    "tachyons:reference": "node scripts/build-tachyons-css.js",
     "patternlab:build": "patternlab build --config ./patternlab-config.json",
     "patternlab:start": "patternlab serve --config ./patternlab-config.json",
     "patternlab:setup": "patternlab install --config ./patternlab-config.json",
@@ -32,12 +33,13 @@
     "@pattern-lab/uikit-workshop": "^6.1.0",
     "npm-run-all2": "^9.1.0",
     "sass": "^1.109.0",
-    "solus-tachyons-sass": "github:solus-css/solus-tachyons-sass#v0.0.2"
+    "solus-tachyons-sass": "github:solus-css/solus-tachyons-sass#26f27a82142679d041dd82ec5748d2121faea40e"
   },
   "devDependencies": {
     "backstopjs": "^6.3.25",
     "eslint": "^10.17.0",
     "neostandard": "^0.14.2",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "tachyons": "4.12.0"
   }
 }
