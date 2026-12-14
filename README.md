@@ -24,6 +24,7 @@ Available commands
 ```bash
 npm run setup               # runs tachyons:build, patternlab:setup, patternlab:build
 npm run tests               # runs the backstopjs test suite
+npm run tests:reference     # replace the reference images with the current build, see below
 npm run tests:approve       # approve the backstopjs test results from the last run
 npm run tests:clean         # remove all backstopjs test results from tests/backstop_data/bitmaps_test/*
 npm run tests:report        # open the backstopjs test report
@@ -56,4 +57,18 @@ New patterns can be added to BackstopJS by adding relative paths to the newly ge
 
 Breakpoints for BackstopJS visual regression tests can be added in `tests/basicConfig.js`. Note that if you want these added to the PatternLab UI, you must add them to the `ishViewportRange` array in `./patternlab-config.json`.
 
-The committed reference images were captured at 500×240 (`small`), 800×500 (`medium`) and 1280×800 (`large`), and `tests/basicConfig.js` matches them. If you change a viewport, regenerate the references against Tachyons v4.12.0 (see [Changing Tachyons versions](#changing-tachyons-versions)) and approve them with `npm run tests:approve`, otherwise every comparison at that size will fail or prove nothing.
+The committed reference images were captured from Tachyons v4.12.0 with one viewport inside each Tachyons breakpoint range:
+
+| Viewport | Size     | Range covered                                     |
+| -------- | -------- | ------------------------------------------------- |
+| `small`  | 320×640  | Below 30em (480px): the base, un-suffixed classes |
+| `medium` | 768×1024 | 30em to 60em (480px to 960px): `-ns` and `-m`     |
+| `large`  | 1280×800 | 60em (960px) and above: `-ns` and `-l`            |
+
+If you change a viewport or add a pattern, regenerate the references:
+
+1. In `source/_meta/_head.hbs`, switch to the Tachyons v4.12.0 link (see [Changing Tachyons versions](#changing-tachyons-versions)).
+2. Run `npm run patternlab:build`, then `npm run tests:reference`. This replaces every reference image.
+3. Switch `_head.hbs` back to Solus-Tachyons, run `npm run patternlab:build`, then `npm run tests`.
+
+Text rendering differs between operating systems and fonts. The committed references were captured on macOS, so expect differences if you run the tests elsewhere.

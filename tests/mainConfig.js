@@ -51,7 +51,9 @@ module.exports = {
   report: ['browser'],
   engine: 'puppeteer',
   engineOptions: {
-    args: ['--no-sandbox']
+    // Without a fixed scale, headless Chrome follows the main display. On a
+    // Retina screen that shifts borders by a pixel and fails most comparisons.
+    args: ['--no-sandbox', '--force-device-scale-factor=1']
   },
   asyncCaptureLimit: 5,
   asyncCompareLimit: 50,

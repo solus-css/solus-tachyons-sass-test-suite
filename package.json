@@ -7,6 +7,7 @@
   "scripts": {
     "setup": "run-s tachyons:build patternlab:setup patternlab:build",
     "tests": "backstop test --config=tests/mainConfig.js",
+    "tests:reference": "backstop reference --config=tests/mainConfig.js",
     "tests:approve": "backstop approve --config=tests/mainConfig.js",
     "tests:clean": "rm -rf tests/backstop_data/bitmaps_test",
     "tests:report": "backstop openReport --config=tests/mainConfig.js",
